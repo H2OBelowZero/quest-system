@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3 uid="uid://dn7hrlq2flx0c"]
+
+[ext_resource type="Script" uid="uid://d0vdpw6so7w4i" path="res://Scripts/game_manager.gd" id="1_m2tc1"]
+
+[sub_resource type="Animation" id="Animation_qtt4i"]
+resource_name = "HUD"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("QuestPanel:visible")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.517632, 1),
+"update": 0,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_o5s87"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("QuestPanel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kln8e"]
+_data = {
+&"HUD": SubResource("Animation_qtt4i"),
+&"RESET": SubResource("Animation_o5s87")
+}
+
+[node name="GameManager" type="Node2D"]
+script = ExtResource("1_m2tc1")
+
+[node name="QuestPanel" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="QuestPanel"]
+offset_left = 48.0
+offset_top = 376.0
+offset_right = 240.0
+offset_bottom = 480.0
+
+[node name="QuestTitle" type="Label" parent="QuestPanel"]
+offset_left = 56.0
+offset_top = 376.0
+offset_right = 232.0
+offset_bottom = 400.0
+text = "Quests Title:"
+
+[node name="QuestDesc" type="Label" parent="QuestPanel"]
+offset_left = 56.0
+offset_top = 400.0
+offset_right = 232.0
+offset_bottom = 472.0
+text = "Quest Description"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+offset_left = 72.0
+offset_top = 32.0
+offset_right = 112.0
+offset_bottom = 55.0
+text = "XP"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_kln8e")
+}

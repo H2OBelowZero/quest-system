@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=2 format=3 uid="uid://d0aatadigfydr"]
+
+[ext_resource type="Script" uid="uid://m7phwvyiokwl" path="res://Scripts/quest_resource.gd" id="1_dg5av"]
+
+[resource]
+script = ExtResource("1_dg5av")
+name = "Help Bro Again"
+description = ""
+brief_description = "Talk to homeboy for real this time"
+metadata/_custom_type_script = "uid://m7phwvyiokwl"

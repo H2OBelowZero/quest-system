@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=2 format=3 uid="uid://diex3rj4j8p3h"]
+
+[ext_resource type="Script" uid="uid://m7phwvyiokwl" path="res://Scripts/quest_resource.gd" id="1_bee1a"]
+
+[resource]
+script = ExtResource("1_bee1a")
+name = ""
+description = ""
+brief_description = ""
+metadata/_custom_type_script = "uid://m7phwvyiokwl"

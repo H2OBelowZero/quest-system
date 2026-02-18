@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://bjgldg5bp0g3i"]
+
+[ext_resource type="PackedScene" uid="uid://cnlqqjqev4h1m" path="res://Scenes/player.tscn" id="2_r4mmn"]
+[ext_resource type="Script" uid="uid://rqwar8clxjm5" path="res://Scripts/Quests/item_owner.gd" id="3_tw1li"]
+[ext_resource type="Texture2D" uid="uid://8cisivkygp6a" path="res://icon.svg" id="4_gs7u2"]
+[ext_resource type="Script" uid="uid://drmpc8bsadvlu" path="res://Scripts/quest.gd" id="5_e1gvt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8bwdv"]
+radius = 120.266
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("2_r4mmn")]
+position = Vector2(672, 360)
+
+[node name="ItemOwner" type="Area2D" parent="." node_paths=PackedStringArray("quest")]
+position = Vector2(936, 168)
+script = ExtResource("3_tw1li")
+quest = NodePath("Collect_Item")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ItemOwner"]
+shape = SubResource("CircleShape2D_8bwdv")
+
+[node name="Sprite2D" type="Sprite2D" parent="ItemOwner"]
+modulate = Color(0.911277, 0.0995067, 0.434301, 1)
+texture = ExtResource("4_gs7u2")
+
+[node name="Collect_Item" type="Node" parent="ItemOwner"]
+script = ExtResource("5_e1gvt")
+quest_name = "Find the item"
+quest_desc = "Seatch and find the item"
+reached_goal_text = "Give the item to it's owner."
+xp_amount = 1500
+metadata/_custom_type_script = "uid://drmpc8bsadvlu"
+
+[node name="Marker2D" type="Marker2D" parent="ItemOwner"]
+position = Vector2(-616, 23)
+
+[connection signal="body_entered" from="ItemOwner" to="ItemOwner" method="_on_body_entered"]
